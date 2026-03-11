@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head><title>GET Calculator</title></head>
+<body>
+  <h1>Calculator (GET Method)</h1>
+
+  <!-- form method GET hai -->
+  <form method="get" action="">
+    <input type="text" name="a" placeholder="First number" value="{{ a }}">
+    <input type="text" name="b" placeholder="Second number" value="{{ b }}">
+    
+    <select name="op">
+      <option value="add" {% if op == 'add' %}selected{% endif %}>+</option>
+      <option value="sub" {% if op == 'sub' %}selected{% endif %}>-</option>
+      <option value="mul" {% if op == 'mul' %}selected{% endif %}>×</option>
+      <option value="div" {% if op == 'div' %}selected{% endif %}>÷</option>
+    </select>
+
+    <button type="submit">Calculate</button>
+  </form>
+
+  <!-- Error ya result show -->
+  {% if error %}
+    <p style="color:red;">{{ error }}</p>
+  {% elif result is not None %}
+    <p>Result: <strong>{{ result }}</strong></p>
+  {% endif %}
+</body>
+</html>
